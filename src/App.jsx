@@ -318,7 +318,7 @@ function VideoStep({ t, url, onNext, btnText }) {
           <p style={{ color: C.sub, fontSize: ".85rem", whiteSpace: "pre-line" }}>{t.videoPlaceholder}</p>
         </div>
       )}
-      <PBtn onClick={onNext}>{btnText}</PBtn>
+      {onNext && <PBtn onClick={onNext}>{btnText}</PBtn>}
     </div>
   );
 }
@@ -444,7 +444,7 @@ export default function App() {
   const [recipientNameEs, setRecipientNameEs] = useState("Mi amor");
   const [vid1, setVid1] = useState("https://youtube.com/shorts/9-IyEJN9Glc");
   const [vid2, setVid2] = useState("https://youtube.com/shorts/fx1SwS1Dyl4");
-  const [vid3, setVid3] = useState("");
+  const [vid3, setVid3] = useState("https://youtu.be/N87x8yjpEZs");
 
   const t = T[lang || "fa"];
   const dir = lang === "es" ? "ltr" : "rtl";
@@ -707,7 +707,7 @@ export default function App() {
               <PBtn onClick={advance}>{t.waitBtn}</PBtn>
             </div>
           )}
-          {step === 9 && <VideoStep t={t} url={vid3} onNext={() => setScreen("final")} btnText={t.finalVideoContinue} />}
+          {step === 9 && <VideoStep t={t} url={vid3} onNext={null} btnText={null} />}
         </div>
       </div>
     </div>
